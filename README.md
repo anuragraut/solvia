@@ -10,11 +10,11 @@ Open `index.html` in a browser, or run `python3 -m http.server 8000` in this fol
 - **Colours:** the variables at the top of `css/styles.css`
 - **Calculator models and sales email:** the top of `js/main.js`
 
-- **Logo and product picture:** `images/`
+- **Photos, logo and product picture:** `images/` (sources and licences in `images/CREDITS.md`)
 - **Datasheet:** `downloads/` (the specifications in `index.html` are copied from it, so update both together)
 
 ## Before launch
 - Register or connect solvia.co.in and check that sales@ and info@solvia.co.in receive mail
 - Connect the enquiry form to a form service or API; it currently opens the visitor's email app
 
-The font is Archivo, used under the SIL Open Font License.
+Photos are CC0, icons are Phosphor (MIT) and the font is Urbanist (SIL Open Font License).

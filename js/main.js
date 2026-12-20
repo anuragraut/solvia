@@ -27,6 +27,38 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
 });
 
+// ---- Hero photos ----
+const slides = [...document.querySelectorAll('.slide')];
+const picks = [...document.querySelectorAll('.dots button:not(.pause)')];
+const pauseBtn = document.querySelector('.pause');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let current = 0, timer = null;
+function showSlide(n) {
+  current = n % slides.length;
+  slides.forEach((s, i) => {
+    if (i === current && s.dataset.bg) { s.style.backgroundImage = `url(${s.dataset.bg})`; delete s.dataset.bg; }
+    s.classList.toggle('on', i === current);
+    picks[i].setAttribute('aria-pressed', i === current);
+  });
+}
+function play(on) {
+  clearInterval(timer);
+  timer = on ? setInterval(() => showSlide(current + 1), 6000) : null;
+  pauseBtn.textContent = on ? 'Pause' : 'Play';
+}
+picks.forEach((b, i) => b.addEventListener('click', () => { play(false); showSlide(i); }));
+pauseBtn.addEventListener('click', () => play(!timer));
+play(!calm);
+
+// ---- Reveal on scroll ----
+const reveals = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(items => items.forEach(i => {
+    if (i.isIntersecting) { i.target.classList.add('seen'); io.unobserve(i.target); }
+  }), { rootMargin: '0px 0px -8% 0px' });
+  reveals.forEach(el => io.observe(el));
+} else reveals.forEach(el => el.classList.add('seen'));
+
 // ---- Size calculator ----
 const sizer = $('sizer');
 let estimate = null;
@@ -79,6 +111,7 @@ document.addEventListener('click', e => {
   if (!link) return;
   $('topic').value = link.dataset.topic || 'Quote';
   if (link.dataset.product) $('product').value = link.dataset.product;
+  if (link.dataset.message) $('message').value = link.dataset.message;
 });
 // No server yet, so this opens the visitor's email app. Swap for a form service or API later.
 $('enquiry').addEventListener('submit', e => {
