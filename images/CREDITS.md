@@ -13,6 +13,6 @@ Photos are released under CC0 1.0 (free for commercial use, no attribution requi
 | about-panel.jpg | National Park Service, https://www.rawpixel.com/image/8732320 |
 | about-dusk.jpg | Matt Bango, https://stocksnap.io/photo/solar-building-EPYDFKPLZJ |
 
-The drawings in `products/` were made for this site and are illustrative.
+The images in `products/` are original 3D renders made for this site, not photographs of real products.
 The Solvia logo and SI inverter picture belong to Solvia.
 Icons: Phosphor Icons, MIT License. Font: Urbanist, SIL Open Font License.
