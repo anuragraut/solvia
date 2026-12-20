@@ -14,7 +14,7 @@ Open `index.html` in a browser, or run `python3 -m http.server 8000` in this fol
 - **Datasheet:** `downloads/` (the specifications in `index.html` are copied from it, so update both together)
 
 ## Before launch
-- Register or connect solvia.co.in and check that sales@ and info@solvia.co.in receive mail
+- Register or connect solvia.co.in and update the datasheet, which still shows sales@solvia.co.in. The site uses info.orionstore@gmail.com
 - Connect the enquiry form to a form service or API; it currently opens the visitor's email app
 
 Photos are CC0, icons are Phosphor (MIT) and the font is Urbanist (SIL Open Font License).

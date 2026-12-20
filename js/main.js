@@ -1,5 +1,5 @@
 // ---- Settings you may want to change ----
-const SALES_EMAIL = 'sales@solvia.co.in'; // also appears in index.html
+const SALES_EMAIL = 'info.orionstore@gmail.com'; // also appears in index.html
 
 // SI single-phase models and rated output in kW, smallest first (from the datasheet)
 const SI_MODELS = [['SI-5K-P1-GT', 5], ['SI-5.5K-P1-GT', 5.5], ['SI-6K-P1-GT', 6]];
@@ -65,9 +65,9 @@ let estimate = null;
 
 function recommend(kw, phase, battery, region) {
   if (battery) return { product: 'Hybrid inverter', pick: 'Hybrid inverter', note: 'Battery storage needs a hybrid inverter. Ask us for models and specifications.' };
-  if (phase === 'three') return { product: 'On-grid inverter', pick: 'Three-phase on-grid inverter', note: 'The SI series is single phase. Ask us about options for a three-phase supply.' };
+  if (phase === 'three') return { product: 'Three-phase on-grid inverter', pick: 'Three-phase on-grid inverter', note: 'The SI series is single phase. Ask us about options for a three-phase supply.' };
   const model = SI_MODELS.find(([, size]) => size >= kw);
-  if (!model) return { product: 'On-grid inverter', pick: 'Larger than one SI inverter', note: 'The SI series goes up to 6 kW. Ask us about options for this size.' };
+  if (!model) return { product: 'Not sure yet', pick: 'Larger than one SI inverter', note: 'The SI series goes up to 6 kW. Ask us about options for this size.' };
   let note = kw < SI_MODELS[0][1] ? 'This is the smallest SI model. Ask us if you want something closer to your use.' : '';
   if (CHECK_VOLTAGE.includes(region)) note = 'The SI needs a 220/230 V single-phase supply. Voltages vary in your region, so check with us first.';
   return { product: 'SI single-phase inverter', pick: model[0], note };
